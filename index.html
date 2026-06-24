@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <title>CV - Nguyễn Quốc Huy | Hành Chính Văn Phòng</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ổn định, cẩn thận, trách nhiệm - Nhân viên Hành chính Văn phòng">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CV - Nguyễn Quốc Huy | Hành Chính Văn Phòng">
+    <meta property="og:description" content="Ổn định, cẩn thận, trách nhiệm. Xem chi tiết hồ sơ của tôi.">
+    <meta property="og:url" content="https://cvadminnqh.vercel.app/">
+    <meta property="og:image" content="https://cvadminnqh.vercel.app/cv-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CV - Nguyễn Quốc Huy">
+    <meta name="twitter:description" content="Ổn định, cẩn thận, trách nhiệm.">
+    <meta name="twitter:image" content="https://cvadminnqh.vercel.app/cv-preview.png">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: "Open Sans", sans-serif;
+        }
+
+        @keyframes bounce-light {
+            0%, 100% {
+                transform: translateY(-10%);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+            50% {
+                transform: translateY(0);
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+
+        .animate-bounce-light {
+            animation: bounce-light 1.5s infinite;
+        }
+
+        .cv-card {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.18), 0 2px 8px rgba(0,0,0,0.10);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center py-8">
+
+    <!-- Download Modal -->
+    <div id="downloadModal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-[60]">
+        <div class="bg-white cv-card p-6 max-w-md w-full mx-4">
+            <h3 class="text-sm font-bold text-gray-900 mb-4 border-b border-gray-200 pb-3 uppercase tracking-widest">
+                <i class="fas fa-shield-alt mr-2 text-gray-800"></i><span data-i18n="modal_title">Xác Nhận Tải Xuống</span>
+            </h3>
+            <div class="text-gray-700 text-sm mb-5 leading-relaxed">
+                <p class="mb-2 font-semibold text-gray-800" data-i18n="modal_desc">Web sẽ tải về một tệp nén duy nhất (Ho_So_NguyenQuocHuy.zip) bao gồm:</p>
+                <ul class="list-disc pl-5 mb-3 text-gray-600 space-y-1">
+                    <li data-i18n="modal_cv"><span class="font-semibold text-gray-800">CV Cá nhân</span> (.pdf)</li>
+                    <li data-i18n="modal_cert"><span class="font-semibold text-gray-800">Thư mục "Chứng Chỉ Bổ Sung"</span> (03 tệp .pdf)</li>
+                    <li data-i18n="modal_edu"><span class="font-semibold text-gray-800">Thư mục "Hồ Sơ Học Tập"</span> (03 tệp .jpg)</li>
+                </ul>
+                <div class="p-3 bg-gray-50 border-l-4 border-gray-800 text-gray-800 text-sm mb-3">
+                    <p data-i18n="modal_warning">"Dữ liệu được trích xuất trực tiếp từ mã nguồn. Tôi khẳng định đây là tệp sạch và an toàn. Xin hãy cấp quyền cho trình duyệt thực hiện tải về."</p>
+                </div>
+                <div class="p-3 bg-gray-50 border-l-4 border-gray-400 text-gray-700 text-sm">
+                    <p data-i18n="modal_advice"><span class="font-bold">Lời khuyên:</span> Bạn nên dùng <strong>Chrome/Edge</strong> trên máy tính để tải tệp.</p>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-3">
+                <button id="cancelBtn" class="px-4 py-2 bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 transition font-semibold text-sm" data-i18n="btn_cancel">Hủy bỏ</button>
+                <button id="confirmBtn" class="px-4 py-2 bg-gray-900 text-white hover:bg-gray-700 transition font-semibold text-sm flex items-center">
+                    <i class="fas fa-download mr-2"></i><span data-i18n="btn_confirm">Đồng ý tải về</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Controls -->
+    <div class="fixed right-4 bottom-4 flex flex-col items-end z-50">
+        <!-- Download Bubble -->
+        <div id="downloadBubble" class="relative bg-gray-900 text-white text-xs py-2 px-3 shadow-lg mb-3 animate-bounce-light max-w-[200px]">
+            <p class="font-bold tracking-wide" data-i18n="bubble_title">Bạn có thể xem thêm và tải về CV của tôi tại đây</p>
+            <p class="text-[10px] text-gray-400 mt-1 border-t border-gray-700 pt-1 font-medium" data-i18n="bubble_sub">Bạn nên dùng Chrome/Edge trên máy tính</p>
+            <div class="absolute -bottom-2 right-8 w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[8px] border-t-gray-900"></div>
+        </div>
+
+        <div class="flex flex-col space-y-2 items-end">
+            <!-- Download Toggle -->
+            <div class="flex items-center space-x-2 bg-white p-2 shadow-md border border-gray-200 w-fit">
+                <i class="fas fa-download text-gray-800"></i>
+                <button id="pdfDownload" class="relative w-14 h-7 bg-gray-200 rounded-full flex items-center transition duration-300" title="Tải hồ sơ tổng hợp">
+                    <div class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow border border-gray-200 flex items-center justify-center">
+                        <i class="fas fa-file-archive text-gray-800 text-xs"></i>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Language Toggle -->
+            <div class="flex items-center space-x-2 bg-white p-2 shadow-md border border-gray-200 w-fit">
+                <span class="text-gray-800 font-bold text-sm">EN</span>
+                <button id="languageToggle" class="relative w-14 h-7 bg-gray-200 rounded-full flex items-center transition duration-300">
+                    <div id="toggleCircle" class="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow border border-gray-200"></div>
+                </button>
+                <span class="text-gray-800 font-bold text-sm">VI</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main CV Card -->
+    <div class="max-w-5xl mx-auto p-4 w-full">
+        <div class="bg-white cv-card flex flex-col md:flex-row overflow-hidden">
+
+            <!-- Left Sidebar (Dark) -->
+            <div class="w-full md:w-[36%] bg-gray-900 p-8 flex flex-col">
+
+                <!-- Profile Photo -->
+                <div class="mx-auto mb-5 w-[144px] h-[144px] rounded-full flex-shrink-0 overflow-hidden ring-2 ring-gray-600 ring-offset-4 ring-offset-gray-900">
+                    <img alt="Profile image" class="w-full h-full object-cover" src="1.jpg" />
+                </div>
+
+                <!-- Name -->
+                <div class="text-center mb-2">
+                    <h1 class="text-white text-xl font-bold uppercase tracking-wider leading-tight" data-i18n="name"></h1>
+                </div>
+
+                <!-- Title Badge -->
+                <div class="text-center mb-8">
+                    <span class="inline-block border border-gray-600 text-gray-300 py-1.5 px-4 text-[10px] font-semibold uppercase tracking-widest" data-i18n="intern"></span>
+                </div>
+
+                <!-- Divider -->
+                <div class="border-t border-gray-700 mb-6"></div>
+
+                <!-- Contact Information -->
+                <div class="space-y-3 mb-8">
+                    <p class="flex items-start gap-3 text-xs text-gray-300">
+                        <i class="fas fa-birthday-cake text-gray-500 w-4 mt-0.5 flex-shrink-0"></i>
+                        <span data-i18n="birthday"></span>
+                    </p>
+                    <p class="flex items-start gap-3 text-xs text-gray-300">
+                        <i class="fas fa-mars text-gray-500 w-4 mt-0.5 flex-shrink-0"></i>
+                        <span data-i18n="gender"></span>
+                    </p>
+                    <p class="flex items-start gap-3 text-xs text-gray-300">
+                        <i class="fas fa-phone text-gray-500 w-4 mt-0.5 flex-shrink-0"></i>
+                        <span data-i18n="phone"></span>
+                    </p>
+                    <p class="flex items-start gap-3 text-xs text-gray-300">
+                        <i class="fas fa-envelope text-gray-500 w-4 mt-0.5 flex-shrink-0"></i>
+                        <span data-i18n="email"></span>
+                    </p>
+                    <p class="flex items-start gap-3 text-xs text-gray-300">
+                        <i class="fas fa-map-marker-alt text-gray-500 w-4 mt-0.5 flex-shrink-0"></i>
+                        <span data-i18n="address"></span>
+                    </p>
+                    <!-- Education link (giống CV part-time, trỏ về CV chi tiết) -->
+                    <a href="https://cvdevnqh.vercel.app/" target="_blank" rel="noopener"
+                       class="flex items-start gap-3 text-xs text-gray-300 hover:text-white transition group">
+                        <i class="fas fa-graduation-cap text-gray-500 group-hover:text-white w-4 mt-0.5 flex-shrink-0"></i>
+                        <span class="underline decoration-gray-600 underline-offset-2" data-i18n="edu_link"></span>
+                    </a>
+                </div>
+
+                <!-- Divider -->
+                <div class="border-t border-gray-700 mb-6"></div>
+
+                <!-- Strengths Section (thay cho mục Dự án) -->
+                <div>
+                    <h3 class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-4" data-i18n="project"></h3>
+                    <div class="space-y-3 text-xs text-gray-300">
+                        <p class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-gray-500 w-4 mt-0.5 flex-shrink-0"></i>
+                            <span data-i18n="good_looking"></span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-gray-500 w-4 mt-0.5 flex-shrink-0"></i>
+                            <span data-i18n="enthusiastic"></span>
+                        </p>
+                        <p class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-gray-500 w-4 mt-0.5 flex-shrink-0"></i>
+                            <span data-i18n="adaptable"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content Area -->
+            <div class="w-full md:w-[64%] flex flex-col">
+
+                <!-- Introduction Section -->
+                <div>
+                    <div class="bg-gray-900 px-6 py-3">
+                        <h2 class="text-[10px] font-bold uppercase tracking-widest text-white" data-i18n="introduction"></h2>
+                    </div>
+                    <div class="px-6 py-5">
+                        <p class="text-sm text-gray-700 leading-relaxed" data-i18n="looking_for"></p>
+                    </div>
+                </div>
+
+                <!-- Separator -->
+                <div class="border-t border-gray-100 mx-6"></div>
+
+                <!-- Skills Section (đưa kỹ năng văn phòng lên trước phần học vấn) -->
+                <div>
+                    <div class="bg-gray-900 px-6 py-3">
+                        <h2 class="text-[10px] font-bold uppercase tracking-widest text-white" data-i18n="skills"></h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <!-- Office & Administrative Skills (ưu tiên hàng đầu) -->
+                        <div class="px-6 py-5 border-b md:border-b-0 md:border-r border-gray-100">
+                            <h4 class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4 border-b border-gray-100 pb-2" data-i18n="soft_skills"></h4>
+                            <div class="space-y-2.5 text-sm text-gray-800 font-medium">
+                                <p class="flex items-center gap-3">
+                                    <i class="fas fa-file-word w-4 text-gray-800 flex-shrink-0"></i>
+                                    <span data-i18n="communication"></span>
+                                </p>
+                                <p class="flex items-center gap-3">
+                                    <i class="fas fa-table w-4 text-gray-800 flex-shrink-0"></i>
+                                    <span data-i18n="teamwork"></span>
+                                </p>
+                                <p class="flex items-center gap-3">
+                                    <i class="fas fa-file-signature w-4 text-gray-800 flex-shrink-0"></i>
+                                    <span data-i18n="self_learning"></span>
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Soft Skills & Advantages -->
+                        <div class="px-6 py-5">
+                            <h4 class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4 border-b border-gray-100 pb-2" data-i18n="programming_skills"></h4>
+                            <div class="space-y-2.5 text-sm text-gray-700">
+                                <p class="flex items-center gap-3">
+                                    <i class="fas fa-comments w-4 text-gray-800 flex-shrink-0"></i>
+                                    <span data-i18n="skill_soft_1"></span>
+                                </p>
+                                <p class="flex items-center gap-3">
+                                    <i class="fas fa-users w-4 text-gray-800 flex-shrink-0"></i>
+                                    <span data-i18n="skill_soft_2"></span>
+                                </p>
+                                <p class="flex items-center gap-3">
+                                    <i class="fas fa-shield-alt w-4 text-gray-800 flex-shrink-0"></i>
+                                    <span data-i18n="skill_soft_3"></span>
+                                </p>
+                                <p class="flex items-center gap-3">
+                                    <i class="fas fa-robot w-4 text-gray-800 flex-shrink-0"></i>
+                                    <span data-i18n="skill_soft_4"></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Separator -->
+                <div class="border-t border-gray-100 mx-6"></div>
+
+                <!-- Education & Experience Section -->
+                <div>
+                    <div class="bg-gray-900 px-6 py-3">
+                        <h2 class="text-[10px] font-bold uppercase tracking-widest text-white" data-i18n="education"></h2>
+                    </div>
+                    <div class="px-6 py-5">
+                        <p class="text-sm text-gray-700 leading-relaxed" data-i18n="certifications"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/i18next@21.6.14/dist/umd/i18next.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script>
+        const languageToggle = document.getElementById("languageToggle");
+        const toggleCircle = document.getElementById("toggleCircle");
+        const pdfDownload = document.getElementById("pdfDownload");
+        const pdfCircle = pdfDownload.querySelector("div");
+        const downloadModal = document.getElementById("downloadModal");
+        const cancelBtn = document.getElementById("cancelBtn");
+        const confirmBtn = document.getElementById("confirmBtn");
+
+        let currentLang = "vi";
+
+        function changeLanguage(lang) {
+            fetch("locales.json")
+                .then(res => res.json())
+                .then(data => {
+                    document.querySelectorAll("[data-i18n]").forEach(el => {
+                        const key = el.getAttribute("data-i18n");
+                        if (data[lang] && data[lang][key]) {
+                            el.innerHTML = data[lang][key];
+                        }
+                    });
+                });
+        }
+
+        // Khởi tạo trạng thái Toggle
+        languageToggle.classList.add("bg-gray-800");
+        toggleCircle.style.transform = "translateX(28px)";
+
+        languageToggle.addEventListener("click", () => {
+            currentLang = currentLang === "en" ? "vi" : "en";
+            anime({ targets: toggleCircle, translateX: currentLang === "vi" ? 28 : 0, easing: "easeInOutQuad", duration: 300 });
+            languageToggle.classList.toggle("bg-gray-200", currentLang === "en");
+            languageToggle.classList.toggle("bg-gray-800", currentLang === "vi");
+            changeLanguage(currentLang);
+        });
+
+        pdfDownload.addEventListener("click", () => {
+            const downloadBubble = document.getElementById("downloadBubble");
+            if (downloadBubble) downloadBubble.style.display = "none";
+            downloadModal.classList.remove("hidden");
+            downloadModal.classList.add("flex");
+        });
+
+        cancelBtn.addEventListener("click", () => {
+            downloadModal.classList.add("hidden");
+            downloadModal.classList.remove("flex");
+        });
+
+        confirmBtn.addEventListener("click", async () => {
+            const iconElement = confirmBtn.querySelector("i");
+            const textElement = confirmBtn.querySelector("span");
+
+            confirmBtn.disabled = true;
+            anime({ targets: pdfCircle, translateX: 28, easing: "easeInOutQuad", duration: 300 });
+            pdfDownload.classList.remove("bg-gray-200");
+            pdfDownload.classList.add("bg-gray-800");
+
+            try {
+                const res = await fetch("locales.json");
+                const data = await res.json();
+                const langData = data[currentLang];
+
+                iconElement.className = "fas fa-spinner fa-spin mr-2";
+                textElement.innerText = langData.btn_loading;
+
+                const zip = new JSZip();
+                const certFolder = zip.folder("Chung_Chi_Bo_Sung");
+                const eduFolder = zip.folder("Ho_So_Hoc_Tap");
+                const pdfData = langData.pdf_data;
+
+                const docDefinition = {
+                    pageSize: 'A4',
+                    pageMargins: [40, 40, 40, 40],
+                    defaultStyle: { font: 'Roboto', color: '#333333', lineHeight: 1.3 },
+                    content: [
+                        {
+                            columns: [
+                                { width: '55%', stack: [{ text: langData.name.toUpperCase(), fontSize: 22, bold: true, color: '#111111', margin: [0, 0, 0, 4] }, { text: langData.intern.toUpperCase(), fontSize: 11, color: '#555555', bold: true }] },
+                                { width: '45%', stack: [{ text: 'SĐT: ' + langData.phone, fontSize: 9, margin: [0, 0, 0, 4] }, { text: 'Email: ' + langData.email, fontSize: 9, margin: [0, 0, 0, 4] }, { text: 'Địa chỉ: ' + langData.address, fontSize: 9 }], alignment: 'right' }
+                            ],
+                            margin: [0, 0, 0, 25]
+                        },
+                        {
+                            columnGap: 30,
+                            columns: [
+                                {
+                                    width: '35%',
+                                    stack: [
+                                        { table: { widths: ['*'], body: [[{ text: langData.skills.toUpperCase(), bold: true, fontSize: 11, border: [false, false, false, true], borderColor: ['#000', '#000', '#000', '#cccccc'] }]] }, layout: { defaultBorder: false, paddingLeft: () => 0, paddingRight: () => 0, paddingBottom: () => 5 }, margin: [0, 0, 0, 12] },
+                                        { stack: pdfData.tech_skills.map(item => ({ text: item, fontSize: 9, bold: item.endsWith(':'), color: item.endsWith(':') ? '#111111' : '#444444', margin: [item.startsWith('•') ? 6 : 0, 0, 0, item.endsWith(':') ? 5 : 3], lineHeight: 1.3 })) }
+                                    ]
+                                },
+                                {
+                                    width: '65%',
+                                    stack: [
+                                        { table: { widths: ['*'], body: [[{ text: langData.introduction.toUpperCase(), bold: true, fontSize: 11, border: [false, false, false, true], borderColor: ['#000', '#000', '#000', '#cccccc'] }]] }, layout: { defaultBorder: false, paddingLeft: () => 0, paddingRight: () => 0, paddingBottom: () => 5 }, margin: [0, 0, 0, 12] },
+                                        { text: pdfData.objective, fontSize: 9, alignment: 'left', margin: [0, 0, 0, 25], lineHeight: 1.45 },
+                                        { table: { widths: ['*'], body: [[{ text: pdfData.edu_header.toUpperCase(), bold: true, fontSize: 11, border: [false, false, false, true], borderColor: ['#000', '#000', '#000', '#cccccc'] }]] }, layout: { defaultBorder: false, paddingLeft: () => 0, paddingRight: () => 0, paddingBottom: () => 5 }, margin: [0, 0, 0, 12] },
+                                        { text: pdfData.ed_time, fontSize: 9, color: '#666666', margin: [0, 0, 0, 4] },
+                                        { text: pdfData.ed_title, bold: true, fontSize: 10, margin: [0, 0, 0, 4], color: '#111111' },
+                                        { text: [{ text: pdfData.ed_school_name }, { text: pdfData.ed_school_grade, bold: true }], fontSize: 9, margin: [0, 0, 0, 20] },
+                                        { table: { widths: ['*'], body: [[{ text: pdfData.exp_header.toUpperCase(), bold: true, fontSize: 11, border: [false, false, false, true], borderColor: ['#000', '#000', '#000', '#cccccc'] }]] }, layout: { defaultBorder: false, paddingLeft: () => 0, paddingRight: () => 0, paddingBottom: () => 5 }, margin: [0, 0, 0, 12] },
+                                        { margin: [10, 0, 0, 20], ul: pdfData.exp_list.map(item => ({ text: item, fontSize: 9, margin: [0, 0, 0, 5], lineHeight: 1.4 })) },
+                                        { table: { widths: ['*'], body: [[{ text: pdfData.cert_header.toUpperCase(), bold: true, fontSize: 11, border: [false, false, false, true], borderColor: ['#000', '#000', '#000', '#cccccc'] }]] }, layout: { defaultBorder: false, paddingLeft: () => 0, paddingRight: () => 0, paddingBottom: () => 5 }, margin: [0, 0, 0, 12] },
+                                        { margin: [10, 0, 0, 20], ul: pdfData.cert_list.map(item => ({ text: item, fontSize: 9, margin: [0, 0, 0, 5], lineHeight: 1.4 })) }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                };
+
+                const pdfDocGenerator = pdfMake.createPdf(docDefinition);
+                const cvBlob = await new Promise(resolve => pdfDocGenerator.getBlob(resolve));
+                zip.file(`CV_NguyenQuocHuy_Admin_${currentLang.toUpperCase()}.pdf`, cvBlob);
+
+                const certFiles = ["Cert_NeuralNetworks_DeepLearning.pdf", "Cert_ML_NLP_Basics.pdf", "Cert_UsingDatabases_Python.pdf"];
+                for (const file of certFiles) {
+                    const response = await fetch(`Chung_Chi_Bo_Sung/${file}`).catch(() => null);
+                    if (response && response.ok) certFolder.file(file, await response.blob());
+                }
+
+                const imageFiles = ["Bang_Diem_Aptech_Nam_1.jpg", "Bang_Diem_Aptech_Nam_2.jpg", "Giay_Xac_Nhan.jpg"];
+                for (const file of imageFiles) {
+                    const response = await fetch(`Ho_So_Hoc_Tap/${file}`).catch(() => null);
+                    if (response && response.ok) eduFolder.file(file, await response.blob());
+                }
+
+                const zipContent = await zip.generateAsync({ type: "blob" });
+                saveAs(zipContent, "Ho_So_NguyenQuocHuy.zip");
+
+            } catch (error) {
+                console.error("Lỗi:", error);
+                alert("Đã xảy ra lỗi hệ thống.");
+            } finally {
+                downloadModal.classList.add("hidden");
+                downloadModal.classList.remove("flex");
+
+                iconElement.className = "fas fa-download mr-2";
+                fetch("locales.json").then(res => res.json()).then(data => {
+                    textElement.innerText = data[currentLang].btn_confirm;
+                });
+
+                confirmBtn.disabled = false;
+                anime({ targets: pdfCircle, translateX: 0, easing: "easeInOutQuad", duration: 300 });
+                pdfDownload.classList.add("bg-gray-200");
+                pdfDownload.classList.remove("bg-gray-800");
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => changeLanguage(currentLang));
+    </script>
+</body>
+
+</html>
